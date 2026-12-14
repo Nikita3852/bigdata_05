@@ -1,0 +1,26 @@
+{
+  "title": "Streaming",
+  "uid": "streaming",
+  "schemaVersion": 39,
+  "time": {"from": "now-30m", "to": "now"},
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Событий/с",
+      "gridPos": {"x": 0, "y": 0, "w": 8, "h": 8},
+      "targets": [{"expr": "sum(rate(stream_events_total[1m]))", "refId": "A", "datasource": {"type": "prometheus", "uid": "prom"}}]
+    },
+    {
+      "type": "timeseries",
+      "title": "p95 сквозной задержки, мс",
+      "gridPos": {"x": 8, "y": 0, "w": 8, "h": 8},
+      "targets": [{"expr": "histogram_quantile(0.95, sum(rate(stream_e2e_latency_seconds_bucket[1m])) by (le)) * 1000", "refId": "A", "datasource": {"type": "prometheus", "uid": "prom"}}]
+    },
+    {
+      "type": "timeseries",
+      "title": "Доля опоздавших, %",
+      "gridPos": {"x": 16, "y": 0, "w": 8, "h": 8},
+      "targets": [{"expr": "sum(rate(stream_late_total[5m])) / sum(rate(stream_events_total[5m])) * 100", "refId": "A", "datasource": {"type": "prometheus", "uid": "prom"}}]
+    }
+  ]
+}

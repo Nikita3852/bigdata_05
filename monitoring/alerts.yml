@@ -1,0 +1,17 @@
+groups:
+  - name: streaming
+    rules:
+      - alert: StreamP95High
+        expr: histogram_quantile(0.95, sum(rate(stream_e2e_latency_seconds_bucket[5m])) by (le)) > 0.085
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: p95 сквозной задержки выше 85 мс (вариант 7)
+      - alert: LateShareHigh
+        expr: sum(rate(stream_late_total[5m])) / sum(rate(stream_events_total[5m])) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: больше 10% событий отброшено водяным знаком
